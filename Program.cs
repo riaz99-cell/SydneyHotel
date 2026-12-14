@@ -34,6 +34,18 @@ namespace SydneyHotel
                 return price;
 
         }
+        // CHANGE 1: keep asking until the user enters a whole number from 1 to 20
+        static int ReadNights()
+        {
+            int nights;
+            Console.Write("Enter the number of nights: ");
+            while (!int.TryParse(Console.ReadLine(), out nights) || nights < 1 || nights > 20)
+            {
+                Console.Write("Number of nights must be between 1 and 20. Enter the number of nights: ");
+            }
+            return nights;
+        }
+
         static void Main(string[] args)
         {
             Console.WriteLine(".................Welcome to Sydney Hotel...............");
@@ -49,15 +61,7 @@ namespace SydneyHotel
                 Console.Write("Enter customer name: ");
                 rd[i].customerName=Console.ReadLine();
 
-                Console.Write("Enter the number of nights: ");
-                rd[i].nights=Convert.ToInt32(Console.ReadLine());
-                if (!(rd[i].nights > 0) && (rd[i].nights <= 20))
-                {
-                    Console.Write("Number of nights in between 1 to 20: ");
-
-                    Console.Write("Enter the number of nights: ");
-                    rd[i].nights = Convert.ToInt32(Console.ReadLine());
-                }
+                rd[i].nights = ReadNights();
 
                 Console.Write("Enter yes/no to indicate wheather you want ta room service: ");
                 rd[i].roomService=Console.ReadLine();
