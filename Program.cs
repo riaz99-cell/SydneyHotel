@@ -46,6 +46,19 @@ namespace SydneyHotel
             return nights;
         }
 
+        // CHANGE 2: only accept "yes" or "no" for room service (any capitals)
+        static string ReadRoomService()
+        {
+            Console.Write("Enter yes/no to indicate whether you want room service: ");
+            string answer = Console.ReadLine().Trim().ToLower();
+            while (answer != "yes" && answer != "no")
+            {
+                Console.Write("Please type yes or no: ");
+                answer = Console.ReadLine().Trim().ToLower();
+            }
+            return answer;
+        }
+
         static void Main(string[] args)
         {
             Console.WriteLine(".................Welcome to Sydney Hotel...............");
@@ -63,11 +76,10 @@ namespace SydneyHotel
 
                 rd[i].nights = ReadNights();
 
-                Console.Write("Enter yes/no to indicate wheather you want ta room service: ");
-                rd[i].roomService=Console.ReadLine();
+                rd[i].roomService = ReadRoomService();
 
                 rd[i].totalPrice = Price(rd[i].nights, rd[i].roomService);
-                Console.WriteLine($"The total price from {rd[i].customerName} is ${rd[i].totalPrice}");
+                Console.WriteLine($"The total price for {rd[i].customerName} is ${rd[i].totalPrice:F2}");
                 Console.WriteLine("\n--------------------------------------------------------------------");
 
             }
@@ -84,9 +96,9 @@ namespace SydneyHotel
             Console.WriteLine($"{minrd.customerName}\t\t\t{minrd.nights}\t\t\t{minrd.roomService}\t\t\t{minrd.totalPrice}");
             Console.WriteLine($"{maxrd.customerName}\t\t{maxrd.nights}\t\t\t{maxrd.roomService}\t\t\t{maxrd.totalPrice}");
             Console.WriteLine("\n--------------------------------------------------------------------\n");
-            Console.WriteLine($"The customer spending most is {maxrd.customerName} ${maxrd.totalPrice}");
-            Console.WriteLine($"The customer spending least is {minrd.customerName} ${minrd.totalPrice}");
-            Console.WriteLine($"Press any ket to continue....");
+            Console.WriteLine($"The customer spending most is {maxrd.customerName} ${maxrd.totalPrice:F2}");
+            Console.WriteLine($"The customer spending least is {minrd.customerName} ${minrd.totalPrice:F2}");
+            Console.WriteLine("Press Enter to continue....");
             Console.ReadLine();
 
         }
