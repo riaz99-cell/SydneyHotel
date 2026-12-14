@@ -92,9 +92,12 @@ namespace SydneyHotel
 
             Console.WriteLine("\n\t\t\t\tSummary of reservation");
             Console.WriteLine("--------------------------------------------------------------------\n");
-            Console.WriteLine("Name\t\tNumber of nights\t\tRoom service\t\tCharge");
-            Console.WriteLine($"{minrd.customerName}\t\t\t{minrd.nights}\t\t\t{minrd.roomService}\t\t\t{minrd.totalPrice}");
-            Console.WriteLine($"{maxrd.customerName}\t\t{maxrd.nights}\t\t\t{maxrd.roomService}\t\t\t{maxrd.totalPrice}");
+            // TASK 5: list every customer in neat, fixed-width columns
+            Console.WriteLine($"{"Name",-15}{"Nights",8}{"Room service",15}{"Charge",12}");
+            foreach (ReservationDetail r in rd)
+            {
+                Console.WriteLine($"{r.customerName,-15}{r.nights,8}{r.roomService,15}{r.totalPrice,12:F2}");
+            }
             Console.WriteLine("\n--------------------------------------------------------------------\n");
             Console.WriteLine($"The customer spending most is {maxrd.customerName} ${maxrd.totalPrice:F2}");
             Console.WriteLine($"The customer spending least is {minrd.customerName} ${minrd.totalPrice:F2}");
